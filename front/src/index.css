@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+
+.bggreen{
+    background-color: #007F5F;
+}
+.clgreen{
+    color: #007F5F;
+}
+.bggreenw{
+    background-color: #EBF2F0;
+}
+.bgl{
+    background-color: #DFECE9;
+}
+.logout{
+    background-color: #FAE6E6;
+}
+.hoverbutton:focus{
+    background-color: #CDE4DE;
+    .numberpro{
+        color: #007F5F;
+        background-color: white;
+    }
+}
+.active{
+    background-color: #CDE4DE;
+    .numberpro{
+        color: #007F5F;
+        background-color: white;
+    }
+}
