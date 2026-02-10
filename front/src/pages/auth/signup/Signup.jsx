@@ -1,6 +1,18 @@
 import Imageauth from "../../../components/image-auth/Imageauth";
 import { Link } from "react-router";
+import { ErrorMessage , Field, Form, Formik,    } from "formik";
+import axios from "axios";
+import { validationSchema } from "../../../schemas/signup-schemas";
+import toast from "react-hot-toast";
 export default function Signup() {
+
+
+		async function handelregester(values){
+			await axios.post("http://localhost:1337/api/auth/local/register",{ email: values.email, username: values.username, password: values.password})
+			.then((res)=>console.log(res),toast.success("ok"))
+			.catch((err)=>console.log(err),toast.error("ddd"))
+		}
+
 	return (
 		<div className="p-15 justify-around flex gap-20.5">
 			{/* left side */}
@@ -10,7 +22,9 @@ export default function Signup() {
 					<p className="text[18px] font-normal">Creat a new account for free</p>
 				</div>
 				{/* form */}
-				<form className="mt-10 flex flex-col gap-8  ">
+				<Formik  validationSchema = {validationSchema} initialValues={{ username:"", email:"", password:"",}}  onSubmit={(values) => {handelregester(values)}}>
+					<Form className="mt-10 flex flex-col gap-8  ">
+					
 					{/* inputs-form */}
 					<div className="flex flex-col gap-6">
 						{/* input-name */}
@@ -18,55 +32,63 @@ export default function Signup() {
 							<label htmlFor="name" className="mb-3 font-semibold">
 								Name
 							</label>
-							<input
-								name="Name"
+							<Field
+								name="username"
+								
 								type="text"
 								id="name"
 								placeholder="Ahmed Mohamed"
-								className="py-5 ps-4 border border-[#00000033] rounded-4xl"
+								className="py-5 ps-4 border text-black border-[#00000033] rounded-4xl"
 							/>
+							<ErrorMessage component="div" name="username" className="text-red-600 ps-3 pb-0"/>
 						</div>
 						{/* input-emil */}
 						<div className="flex flex-col">
 							<label htmlFor="name" className="mb-3 font-semibold">
 								Email
 							</label>
-							<input
-								name="Email"
+							<Field
+								name="email"
+
 								type="text"
 								id="name"
 								placeholder="Ahmed Mohamed"
 								className="py-5 ps-4 border border-[#00000033] rounded-4xl"
 							/>
+							<ErrorMessage component="div" name="email" className="text-red-600 ps-3 pb-0"/>
 						</div>
 						{/* input-password */}
 						<div className="flex flex-col">
 							<label htmlFor="name" className="mb-3 font-semibold">
 								Password
 							</label>
-							<input
-								name="Password"
+							<Field
+								name="password"
+		
 								type="text"
 								id="name"
 								placeholder="Ahmed Mohamed"
 								className="py-5 ps-4 border border-[#00000033] rounded-4xl"
 							/>
+							<ErrorMessage component="div" name="password" className="text-red-600 ps-3 pb-0"/>
+
 						</div>
 					</div>
 					{/* button-register */}
 					<div>
-						<button className="bggreen text-white rounded-xl py-[14.5px] w-full">
+						<button type="submit" className="bggreen text-white rounded-xl py-[14.5px] w-full">
 							register
 						</button>
 					</div>
 					{/* input if email available */}
 					<div className="flex justify-center">
 						<p>Already have an account?</p>
-						<Link to={"/main/newtask"} className="clgreen">
+						<Link to={"/login"} className="clgreen">
 							Login
 						</Link>
 					</div>
-				</form>
+					</Form>
+				</Formik>
 			</div>
 			{/* right side */}
 			<div className="sm:hidden md:hidden lg:block xl:block">
